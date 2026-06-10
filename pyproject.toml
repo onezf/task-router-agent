@@ -1,0 +1,31 @@
+[project]
+name = "task-router-agent"
+version = "0.1.0"
+description = "轻量级任务分管 Agent —— 按难度路由到不同模型"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27,<1",
+    "pydantic>=2.0,<3",
+    "pyyaml>=6.0,<7",
+    "rich>=13.0,<14",
+]
+
+[tool.setuptools.packages.find]
+include = ["core*", "models*", "strategies*", "utils*"]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "pytest-asyncio>=0.24",
+    "ruff>=0.5",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W", "UP", "B", "SIM"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"

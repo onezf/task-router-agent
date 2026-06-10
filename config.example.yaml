@@ -1,0 +1,57 @@
+# Task Router Agent public configuration template
+#
+# Copy this file to config.yaml before running locally:
+#   cp config.example.yaml config.yaml
+#
+# Secrets are read from environment variables. Keep config.yaml and .env out of git.
+# Supported placeholders:
+#   ${ENV_VAR}           required environment variable
+#   ${ENV_VAR:-default}  optional environment variable with a default value
+
+models:
+  strong:
+    type: api
+    api_base: "${TASK_ROUTER_STRONG_API_BASE:-https://api.example.com/v1}"
+    api_key: "${TASK_ROUTER_STRONG_API_KEY}"
+    model: "${TASK_ROUTER_STRONG_MODEL}"
+    max_tokens: 8192
+    timeout: 180.0
+
+  balanced:
+    type: api
+    api_base: "${TASK_ROUTER_BALANCED_API_BASE:-https://api.example.com/v1}"
+    api_key: "${TASK_ROUTER_BALANCED_API_KEY}"
+    model: "${TASK_ROUTER_BALANCED_MODEL}"
+    max_tokens: 8192
+    timeout: 180.0
+
+  fast:
+    type: api
+    api_base: "${TASK_ROUTER_FAST_API_BASE:-https://api.example.com/v1}"
+    api_key: "${TASK_ROUTER_FAST_API_KEY}"
+    model: "${TASK_ROUTER_FAST_MODEL}"
+    max_tokens: 4096
+    timeout: 120.0
+
+  # Optional local CLI backend. Uncomment if you want high-difficulty tasks
+  # to run through a local command instead of an HTTP API.
+  # local_codex:
+  #   type: cli
+  #   command: "${TASK_ROUTER_CODEX_COMMAND:-codex}"
+  #   model: "${TASK_ROUTER_CODEX_MODEL:-}"
+  #   sandbox: "read-only"
+  #   timeout: 600.0
+
+router:
+  model: "balanced"
+  max_subtasks: 10
+
+routing:
+  high: "strong"
+  medium: "balanced"
+  low: "fast"
+
+dispatcher:
+  fallback_strategy: "upgrade"
+  max_retries: 2
+  max_concurrent: 5
